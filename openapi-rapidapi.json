@@ -1,0 +1,145 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SaaS Pricing Change & AI Credit Trap Monitor API + MCP",
+    "version": "1.0.0",
+    "description": "Real-time 2027 Q1 B2B SaaS pricing audit, hidden AI credit trap detector (0-100 score), auto-renewal risk scanner, and deterministic snapshot diff API. Backed by https://pricing-api.tryouraitools.com/ (Free 3/day sandbox, Apify PPE $0.005/page with zero ghost charges, RapidAPI Pro $29/mo recurring)."
+  },
+  "servers": [
+    {
+      "url": "https://pricing-api.tryouraitools.com",
+      "description": "TryOurAITools Cloudflare Edge Gateway (Production Track B)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "RapidAPIProxySecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Proxy-Secret",
+        "description": "Configured exclusively via RAPIDAPI_PROXY_SECRET environment variable at deploy time."
+      }
+    },
+    "schemas": {
+      "AuditResponse": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "domain": { "type": "string" },
+          "pricing_public": { "type": "boolean" },
+          "ai_credit_billing_detected": { "type": "boolean" },
+          "implied_unit_price_disclosed": { "type": "boolean" },
+          "ai_addon_stacking": { "type": "boolean" },
+          "monthly_credit_expiry": { "type": "boolean" },
+          "credit_trap_score_0_100": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "auto_renewal_detected": { "type": "boolean" },
+          "llms_txt_status": { "type": "string", "enum": ["valid_200", "soft_404_html", "missing_404", "unavailable"] }
+        }
+      },
+      "DiffResponse": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "hasChanges": { "type": "boolean" },
+          "price_delta_pct": { "type": "number" },
+          "added_tiers": { "type": "array", "items": { "type": "string" } },
+          "removed_tiers": { "type": "array", "items": { "type": "string" } },
+          "new_ai_credit_caps": { "type": "boolean" },
+          "overage_clause_changes": { "type": "boolean" },
+          "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "INFO", "NONE"] }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/audit/domain": {
+      "post": {
+        "operationId": "auditSaasPricingAndAiCreditTrap",
+        "summary": "Audit a SaaS domain for pricing, AI credit traps, and llms.txt",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["domain"],
+                "properties": {
+                  "domain": { "type": "string", "example": "https://linear.app/pricing" },
+                  "includeTermsScan": { "type": "boolean", "default": true },
+                  "includeAiCreditTrapScore": { "type": "boolean", "default": true },
+                  "includeLlmsTxtCheck": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured SaaS pricing and 0-100 AI credit trap audit",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuditResponse" }
+              }
+            }
+          },
+          "402": { "description": "Free quota exhausted or Apify PPE charge limit reached" },
+          "422": { "description": "Empty or unreachable pricing page (Zero Ghost Charges: $0 billed)" }
+        }
+      }
+    },
+    "/v1/diff/snapshots": {
+      "post": {
+        "operationId": "diffSaasPricingSnapshots",
+        "summary": "Diff two SaaS pricing snapshots for price hikes and credit shifts",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["baselineSnapshot"],
+                "properties": {
+                  "baselineSnapshot": { "type": "object" },
+                  "currentSnapshot": { "type": "object" },
+                  "domain": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured snapshot diff highlighting price inflation and AI credit changes",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DiffResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/feed/sample": {
+      "get": {
+        "operationId": "getSaasPricingBenchmarkSample",
+        "summary": "Fetch free sample B2B SaaS pricing and AI credit trap JSON feed",
+        "responses": {
+          "200": {
+            "description": "Free sample SaaS pricing benchmark dataset"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getPricingMonitorHealth",
+        "summary": "Check SaaS Pricing Monitor API availability and version",
+        "responses": {
+          "200": {
+            "description": "Service health status and active pricing metadata"
+          }
+        }
+      }
+    }
+  }
+}

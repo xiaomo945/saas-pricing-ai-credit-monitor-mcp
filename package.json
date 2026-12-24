@@ -1,0 +1,32 @@
+{
+  "name": "apify-saas-pricing-monitor",
+  "version": "1.0.0",
+  "description": "2027 Q1 B2B SaaS Price Hike & Hidden AI Credit Trap Monitor: Apify Pay-Per-Event ($0.005/page) Actor, MCP Server, and RapidAPI OpenAPI 3.1 Gateway powered by pricing-api.tryouraitools.com.",
+  "type": "module",
+  "main": "src/main.mjs",
+  "license": "MIT",
+  "homepage": "https://pricing-api.tryouraitools.com/",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "start:mcp-stdio": "node src/main.mjs --mcp-stdio",
+    "start:http": "node src/main.mjs --http",
+    "test": "node --test tests/monitor.test.js"
+  },
+  "optionalDependencies": {
+    "apify": "^3.2.6"
+  },
+  "keywords": [
+    "apify-actor",
+    "mcp-server",
+    "rapidapi",
+    "pay-per-event",
+    "saas-pricing-monitor",
+    "ai-credit-traps",
+    "price-hike-tracker",
+    "finops",
+    "tryouraitools"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

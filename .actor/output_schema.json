@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "2027 SaaS Price Hike & AI Credit Monitor Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "SaaS Pricing & AI Credit Audit Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "ppeSummary": {
+      "type": "string",
+      "title": "Apify PPE Billing Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PPE_SUMMARY.json"
+    }
+  }
+}

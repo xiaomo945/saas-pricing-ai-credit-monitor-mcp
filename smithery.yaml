@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      UPSTREAM_PRICING_API_KEY:
+        type: string
+        description: Optional Creem License Key for https://pricing-api.tryouraitools.com/
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['src/main.mjs', '--mcp-stdio'],
+      env: config.UPSTREAM_PRICING_API_KEY
+        ? { UPSTREAM_PRICING_API_KEY: config.UPSTREAM_PRICING_API_KEY }
+        : {}
+    })

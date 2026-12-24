@@ -1,0 +1,69 @@
+{
+  "title": "SaaS Pricing & AI Credit Trap Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Execution Mode",
+      "type": "string",
+      "description": "audit: live audit SaaS pricing pages for price tiers and AI credit traps; diff: compare against previousSnapshots; sample: fetch free curated benchmark dataset from pricing-api.tryouraitools.com.",
+      "enum": ["audit", "diff", "sample"],
+      "default": "audit",
+      "prefill": "audit"
+    },
+    "urls": {
+      "title": "Target SaaS Domains or Pricing URLs",
+      "type": "array",
+      "description": "List of B2B SaaS pricing URLs or root domains (e.g. https://linear.app/pricing, vercel.com, clay.com).",
+      "editor": "stringList",
+      "default": ["https://linear.app/pricing", "https://vercel.com/pricing"],
+      "prefill": ["https://linear.app/pricing", "https://vercel.com/pricing", "https://www.clay.com/pricing"]
+    },
+    "maxPages": {
+      "title": "Max SaaS Pages to Audit ($0.005/page PPE)",
+      "type": "integer",
+      "description": "Upper limit on domains audited in a single batch run ($0.50 per 100 valid audits).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 25,
+      "prefill": 25
+    },
+    "includeAiCreditTrapScore": {
+      "title": "Compute 0-100 Hidden AI Credit Trap Score",
+      "type": "boolean",
+      "description": "Detect AI credit metering, missing unit rates, paid AI add-on taxes, overage fees, and monthly credit expiry.",
+      "default": true,
+      "prefill": true
+    },
+    "includeTermsScan": {
+      "title": "Scan /terms for Auto-Renewal & Notice Windows",
+      "type": "boolean",
+      "description": "Fetch /terms to detect auto-renewal clauses and 30/60/90-day advance cancellation notice windows.",
+      "default": true,
+      "prefill": true
+    },
+    "includeLlmsTxtCheck": {
+      "title": "Check /llms.txt Soft-404 & robots.txt AI Crawlers",
+      "type": "boolean",
+      "description": "Audit /robots.txt AI crawler allowances and /llms.txt true HTTP 200 vs SPA Soft-404.",
+      "default": true,
+      "prefill": true
+    },
+    "useUpstreamGateway": {
+      "title": "Merge Signals from pricing-api.tryouraitools.com",
+      "type": "boolean",
+      "description": "Optional enrichment via https://pricing-api.tryouraitools.com/v1/audit/domain.",
+      "default": false,
+      "prefill": false
+    },
+    "previousSnapshots": {
+      "title": "Prior Snapshots Map (keyed by domain) for Price Hike Diff",
+      "type": "object",
+      "description": "Optional map of previous audit results keyed by domain for deterministic price hike and credit-policy diffs.",
+      "editor": "json",
+      "default": {},
+      "prefill": {}
+    }
+  },
+  "required": []
+}

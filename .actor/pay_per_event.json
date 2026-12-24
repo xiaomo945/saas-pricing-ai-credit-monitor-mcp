@@ -1,0 +1,17 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "developerRevenueSharePct": 80,
+  "events": {
+    "saas-pricing-page-audited": {
+      "eventTitle": "SaaS Pricing Page & AI Credit Trap Audit ($0.005/page)",
+      "eventDescription": "Charged ONLY when a B2B SaaS /pricing URL returns a valid HTTP 200 response with structured pricing or AI credit trap fields (Zero Ghost Charges: $0 on invalid URLs, 403/404s, or timeouts).",
+      "eventPriceUsd": 0.005
+    },
+    "pricing-snapshot-diff": {
+      "eventTitle": "SaaS Price Hike & Credit Policy Diff ($0.005/diff)",
+      "eventDescription": "Charged ONLY when both baseline and current SaaS pricing snapshots produce a valid deterministic diff comparison.",
+      "eventPriceUsd": 0.005
+    }
+  }
+}

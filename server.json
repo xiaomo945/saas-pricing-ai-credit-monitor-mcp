@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.tryouraitools/saas-pricing-ai-credit-monitor-mcp",
+  "title": "SaaS Pricing & AI Credit Trap Monitor (REST + MCP)",
+  "description": "Track B2B SaaS price hikes, hidden AI credit traps (0-100 score), overage fees, auto-renewal notice windows, and llms.txt changes via Pay-Per-Event Apify Actor ($0.005/page) or RapidAPI MCP ($29/mo).",
+  "status": "active",
+  "version": "1.0.0",
+  "websiteUrl": "https://pricing-api.tryouraitools.com/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "apify-saas-pricing-monitor",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

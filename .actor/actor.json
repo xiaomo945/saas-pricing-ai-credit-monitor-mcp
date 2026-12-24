@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "name": "saas-pricing-ai-credit-monitor-mcp",
+  "title": "SaaS Pricing & AI Credit Trap Monitor (REST + MCP)",
+  "seoTitle": "SaaS Pricing Change & AI Credit Trap Monitor MCP | Apify",
+  "seoDescription": "Track B2B SaaS price hikes, hidden AI credit traps (0-100 score), overage fees, auto-renewal terms, and llms.txt changes via Pay-Per-Event API or MCP.",
+  "description": "Zero-Playwright B2B SaaS pricing transparency and hidden AI credit trap monitor ($0.005/page PPE with zero ghost charges, Standby MCP ready). Detects AI credit metering without unit rates, paid AI add-on taxes, monthly credit expiry/overage terms, auto-renewal cancellation windows, llms.txt Soft-404s, and deterministic price hike diffs via pricing-api.tryouraitools.com.",
+  "version": "1.0",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "payPerEvent": "./pay_per_event.json",
+  "mcpReady": true,
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 180
+  },
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "2027 Q1 SaaS Pricing & AI Credit Trap Monitor Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "auditedAt",
+              "credit_trap_score_0_100",
+              "pricing_public",
+              "ai_credit_billing_detected",
+              "implied_unit_price_disclosed",
+              "ai_addon_stacking",
+              "monthly_credit_expiry",
+              "auto_renewal_detected",
+              "llms_txt_status",
+              "lowestPublicPrice"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

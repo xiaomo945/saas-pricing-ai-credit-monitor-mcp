@@ -1,0 +1,14 @@
+# SaaS Pricing Change & AI Credit Trap Monitor (REST + MCP)
+
+> Zero-Playwright B2B SaaS pricing transparency and Hidden AI Credit Trap engine powered by https://pricing-api.tryouraitools.com/ (Pure Track B tryouraitools.com).
+
+## Core Endpoints & MCP Tools
+- `POST /v1/audit/domain` (`auditSaasPricingAndAiCreditTrap` / MCP `audit_saas_pricing_credit_trap`): Extracts SSR pricing tiers, 0-100 Hidden AI Credit Trap Score, implied unit rate disclosures, AI add-on stacking, auto-renewal cancellation windows, and `/llms.txt` Soft-404 status.
+- `POST /v1/diff/snapshots` (`diffSaasPricingSnapshots` / MCP `diff_saas_pricing_snapshots`): Computes `price_delta_pct`, added/removed tiers, new AI credit caps, overage clause additions, and overall `severity`.
+- `GET /v1/feed/sample` (`getSaasPricingBenchmarkSample` / MCP `get_saas_pricing_sample_feed`): Returns curated sample B2B SaaS pricing telemetry without authentication.
+- `GET /health` (`getPricingMonitorHealth`): Service readiness and active pricing metadata.
+
+## Billing Summary
+- Apify Store Pay-Per-Event: `$0.005/page` (`saas-pricing-page-audited`, zero ghost charges on 403/404 or empty extracts).
+- RapidAPI Hub MCP Pro Plan: `$29/mo` monthly quota.
+- Direct TryOurAITools API Sandbox: 3 free calls/day at https://pricing-api.tryouraitools.com/docs
