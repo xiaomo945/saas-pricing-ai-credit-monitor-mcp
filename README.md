@@ -1,6 +1,6 @@
 # SaaS Pricing Change & AI Credit Trap Monitor (REST + MCP)
 
-> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/).
+> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
 
 Zero-Playwright Apify Pay-Per-Event Actor (`$0.005/page`, 80% developer revenue share), Standby MCP Server, and RapidAPI OpenAPI 3.1 gateway powered by [https://pricing-api.tryouraitools.com/](https://pricing-api.tryouraitools.com/).
 
