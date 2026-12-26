@@ -48,3 +48,5 @@ PORT=8080 node src/main.mjs --http
 # Optional RapidAPI origin protection: set env var before launch
 # RAPIDAPI_PROXY_SECRET=your_configured_proxy_secret
 ```
+
+- **2027 CA AB 2863 Auto-Renewal Consent & Click-to-Cancel Free Checklist (DP-38)**: [View Checklist Gist](https://gist.github.com/xiaomo945/ae02669e5e12058ead492bb5459dfca6) · [Download Top 26 Free PDF Bundle ZIP (52 Files)](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top26-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 37 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
