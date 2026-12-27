@@ -1,0 +1,338 @@
+diff --git a/README.md b/README.md
+index 9d68766..930b39e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,32 +1,39 @@
+ # SaaS Pricing Change & AI Credit Trap Monitor (REST + MCP)
+ 
+-> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
++## Try the feed before choosing a plan
++
++[Open the free 50-domain sample](https://pricing-api.tryouraitools.com/v1/feed/sample) or [compare hosted access options](https://pricing-api.tryouraitools.com/docs). No key is required for the sample. It contains domain names, categories, pricing models and expected llms.txt availability. It does not contain today's prices or credit scores.
++
++For example, a row marked usage-based tells a buyer what to investigate. To estimate a bill, check the vendor's current unit price and included allowance first. This read-only example shows the first three directory entries using Node.js 20 or later.
+ 
+-Zero-Playwright Apify Pay-Per-Event Actor (`$0.005/page`, 80% developer revenue share), Standby MCP Server, and RapidAPI OpenAPI 3.1 gateway powered by [https://pricing-api.tryouraitools.com/](https://pricing-api.tryouraitools.com/).
++~~~sh
++node --input-type=module -e "const r=await fetch('https://pricing-api.tryouraitools.com/v1/feed/sample'); if(!r.ok) throw Error(String(r.status)); const {domains}=await r.json(); console.table(domains.slice(0,3))"
++~~~
+ 
+-Built for AI FinOps teams, SaaS procurement leads, competitive intelligence pipelines, and autonomous AI agents checking vendor pricing before recommending tools.
++The hosted feed and this local monitor have separate releases. Verify the hosted response before relying on fields described below.
+ 
+ ## What It Audits Per SaaS Domain
++
++Compare entry prices only when the currency marker, display period, seat or user basis and explicit billing terms match. For example, USD 10/month billed annually and USD 120/year should trigger a review of the display basis. Check `price_delta_comparable` before reading `price_delta_pct`. When false, the numeric zero is a compatibility placeholder. A matching basis does not establish that the plans have the same features. The parser reads adjacent labels and can miss billing toggles elsewhere on a page.
++
+ 1. **Live SSR Pricing & Tiers (`/pricing`, `/plans`)**: `pricing_public`, lowest/highest extracted monthly & annual prices, free tier availability, annual discount flags, and Contact Sales enterprise gating.
+ 2. **Hidden AI Credit Trap Detector (`credit_trap_score_0_100`)**: Detects `ai_credit_billing_detected` (credits, fast requests, compute units, agent runs, resolutions), `implied_unit_price_disclosed` (missing per-credit dollar rate), `ai_addon_stacking`, `monthly_credit_expiry` (unused credit reset rules), `OPAQUE_OVERAGE_TERMS`, and missing Pricing JSON-LD.
+ 3. **Auto-Renewal & Cancellation Risk (`/terms`)**: `auto_renewal_detected`, 30/60/90-day advance cancellation `cancellationNoticeDays`, unilateral price increase clauses, and deterministic `buyerRiskScore`.
+ 4. **AI Search Readiness (`/robots.txt`, `/llms.txt`)**: AI crawler permissions (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`, `Google-Extended`) and true `HTTP 200` vs SPA Soft-404 status (`llms_txt_status`).
+ 5. **Deterministic Price Hike Diffs (`diff_saas_pricing_snapshots`)**: Flags `PRICE_HIKE_DETECTED`, `price_delta_pct`, `AI_CREDIT_GATING_INTRODUCED`, `UNIT_CREDIT_RATE_OBSCURED`, `SEPARATE_AI_ADDON_ADDED`, `RENEWAL_NOTICE_WINDOW_CHANGED`, and overall `severity`.
+ 
+-## Transparent Budget Table (No Ghost Charges)
+-Zero Ghost Charges rule: Apify PPE event `saas-pricing-page-audited` (`$0.005/page`) is **never** billed for invalid URLs, SSRF blocks, 403/404 responses, timeouts, or empty SPA shells (`$0` charged on failed extracts).
++## From a sample to live monitoring
+ 
+-| Tier / Channel | Price (USD) | Typical Volume & Included Access |
+-|---|---|---|
+-| **Apify PPE (100 SaaS Audits)** | `$0.50` | 100 valid `/pricing` + `/terms` + `/llms.txt` audits (`$0.005/page`) |
+-| **Apify PPE (1,000 SaaS Audits)** | `$5.00` | 1,000 valid audits (`~75%+` compute margin via lightweight HTTP, no browser overhead) |
+-| **RapidAPI MCP Pro Plan** | `$29/mo` | Predictable monthly REST + MCP quota via `openapi-rapidapi.json` (`cancel anytime`) |
+-| **Free No-Signup Sandbox** | `$0` (`3/day`) | Live sandbox at [https://pricing-api.tryouraitools.com/docs](https://pricing-api.tryouraitools.com/docs) |
++- For one or two domains, the [hosted documentation](https://pricing-api.tryouraitools.com/docs) lists two free live domain audits per IP per day. Use public vendor URLs only.
++- For a short project, the same page lists a $9 one-time Solo Pass for 30 days and a $49 one-time Team Pass for 90 days. Check the call limits and activation instructions before paying.
++- The sample's upgrade link points to a subscription. Compare the options in the documentation first. Confirm the price, renewal interval and terms at checkout.
++
++The Apify and RapidAPI files in this repository are deployment templates. They do not establish marketplace availability or live pricing. Check the relevant store before running a paid job.
+ 
+ ## MCP Tools (`tools/list`, Read-Only Annotated)
+ - `audit_saas_pricing_credit_trap` : Live audit any B2B SaaS `/pricing` URL for pricing tiers and 0-100 AI Credit Trap Score.
+ - `diff_saas_pricing_snapshots` : Compare baseline and current pricing snapshots to flag price hikes and AI credit policy regressions.
+-- `get_saas_pricing_sample_feed` : Fetch sample B2B SaaS benchmark data from `pricing-api.tryouraitools.com`.
++- `get_saas_pricing_sample_feed` : Fetch a directory sample with pricing models and expected llms.txt availability from `pricing-api.tryouraitools.com`.
+ 
+ ## Claude Code / Cursor MCP Quickstart (stdio)
+ ```json
+@@ -49,4 +56,8 @@ PORT=8080 node src/main.mjs --http
+ # RAPIDAPI_PROXY_SECRET=your_configured_proxy_secret
+ ```
+ 
++## Related resources
++
++> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
++
+ - **2027 CA AB 2863 Auto-Renewal Consent & Click-to-Cancel Free Checklist (DP-38)**: [View Checklist Gist](https://gist.github.com/xiaomo945/ae02669e5e12058ead492bb5459dfca6) · [Download Top 26 Free PDF Bundle ZIP (52 Files)](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top26-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 37 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+diff --git a/llms.txt b/llms.txt
+index a648f6a..b19cea6 100644
+--- a/llms.txt
++++ b/llms.txt
+@@ -5,10 +5,10 @@
+ ## Core Endpoints & MCP Tools
+ - `POST /v1/audit/domain` (`auditSaasPricingAndAiCreditTrap` / MCP `audit_saas_pricing_credit_trap`): Extracts SSR pricing tiers, 0-100 Hidden AI Credit Trap Score, implied unit rate disclosures, AI add-on stacking, auto-renewal cancellation windows, and `/llms.txt` Soft-404 status.
+ - `POST /v1/diff/snapshots` (`diffSaasPricingSnapshots` / MCP `diff_saas_pricing_snapshots`): Computes `price_delta_pct`, added/removed tiers, new AI credit caps, overage clause additions, and overall `severity`.
+-- `GET /v1/feed/sample` (`getSaasPricingBenchmarkSample` / MCP `get_saas_pricing_sample_feed`): Returns curated sample B2B SaaS pricing telemetry without authentication.
++- `GET /v1/feed/sample` (`getSaasPricingBenchmarkSample` / MCP `get_saas_pricing_sample_feed`): Returns a free directory sample with expected llms.txt availability. There are no live quotes or credit scores in the sample.
+ - `GET /health` (`getPricingMonitorHealth`): Service readiness and active pricing metadata.
+ 
+ ## Billing Summary
+-- Apify Store Pay-Per-Event: `$0.005/page` (`saas-pricing-page-audited`, zero ghost charges on 403/404 or empty extracts).
+-- RapidAPI Hub MCP Pro Plan: `$29/mo` monthly quota.
+-- Direct TryOurAITools API Sandbox: 3 free calls/day at https://pricing-api.tryouraitools.com/docs
++- Hosted sample https://pricing-api.tryouraitools.com/v1/feed/sample
++- The hosted service documents two free live domain audits per IP each day. Compare one-time passes and recurring plans at https://pricing-api.tryouraitools.com/docs before following the sample upgrade link, which may start a subscription checkout.
++- Marketplace templates in this repository do not confirm active offers.
+diff --git a/openapi-rapidapi.json b/openapi-rapidapi.json
+index 731a883..b925de1 100644
+--- a/openapi-rapidapi.json
++++ b/openapi-rapidapi.json
+@@ -3,7 +3,7 @@
+   "info": {
+     "title": "SaaS Pricing Change & AI Credit Trap Monitor API + MCP",
+     "version": "1.0.0",
+-    "description": "Real-time 2027 Q1 B2B SaaS pricing audit, hidden AI credit trap detector (0-100 score), auto-renewal risk scanner, and deterministic snapshot diff API. Backed by https://pricing-api.tryouraitools.com/ (Free 3/day sandbox, Apify PPE $0.005/page with zero ghost charges, RapidAPI Pro $29/mo recurring)."
++    "description": "Local monitor API template. The hosted gateway has a separate release and quota. Check https://pricing-api.tryouraitools.com/docs for current hosted access options."
+   },
+   "servers": [
+     {
+@@ -42,6 +42,7 @@
+           "domain": { "type": "string" },
+           "hasChanges": { "type": "boolean" },
+           "price_delta_pct": { "type": "number" },
++          "price_delta_comparable": { "type": "boolean", "description": "False when no percentage can be inferred. Ignore price_delta_pct in that case." },
+           "added_tiers": { "type": "array", "items": { "type": "string" } },
+           "removed_tiers": { "type": "array", "items": { "type": "string" } },
+           "new_ai_credit_caps": { "type": "boolean" },
+@@ -122,10 +123,10 @@
+     "/v1/feed/sample": {
+       "get": {
+         "operationId": "getSaasPricingBenchmarkSample",
+-        "summary": "Fetch free sample B2B SaaS pricing and AI credit trap JSON feed",
++        "summary": "Read a free directory sample without live price or credit scores",
+         "responses": {
+           "200": {
+-            "description": "Free sample SaaS pricing benchmark dataset"
++            "description": "Directory records including category, pricing model and expected llms.txt availability. Review access options before using any upgrade URL."
+           }
+         }
+       }
+diff --git a/server.json b/server.json
+index 8e09a0b..3ed5267 100644
+--- a/server.json
++++ b/server.json
+@@ -2,7 +2,7 @@
+   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+   "name": "com.tryouraitools/saas-pricing-ai-credit-monitor-mcp",
+   "title": "SaaS Pricing & AI Credit Trap Monitor (REST + MCP)",
+-  "description": "Track B2B SaaS price hikes, hidden AI credit traps (0-100 score), overage fees, auto-renewal notice windows, and llms.txt changes via Pay-Per-Event Apify Actor ($0.005/page) or RapidAPI MCP ($29/mo).",
++  "description": "Review SaaS pricing, credit terms and renewal notices. Compare snapshots or inspect a free directory sample without live prices.",
+   "status": "active",
+   "version": "1.0.0",
+   "websiteUrl": "https://pricing-api.tryouraitools.com/",
+diff --git a/src/mcpServer.mjs b/src/mcpServer.mjs
+index 54d1189..1dace9b 100644
+--- a/src/mcpServer.mjs
++++ b/src/mcpServer.mjs
+@@ -54,7 +54,7 @@ export const MCP_TOOLS = [
+   {
+     name: 'get_saas_pricing_sample_feed',
+     description:
+-      'Return a free sample JSON benchmark of live SaaS pricing tiers, AI credit trap scores, and llms.txt readiness without requiring an API key.',
++      'Read a free directory sample without a key. Includes pricing models and expected llms.txt availability. No live prices or credit scores. Compare plans before using the subscription upgrade link.',
+     annotations: READ_ONLY_ANNOTATIONS,
+     inputSchema: {
+       type: 'object',
+@@ -244,7 +244,7 @@ export function createMonitorHttpServer({
+         timestamp: new Date().toISOString(),
+         mcpReady: true,
+         rapidApiReady: true,
+-        pricing: { apifyPpePerPageUsd: 0.005, developerRevenueSharePct: 80, rapidApiProMonthlyUsd: 29, freeSandboxDailyQuota: 3 },
++        pricing: { apifyPpePerPageUsd: 0.005, developerRevenueSharePct: 80, rapidApiProMonthlyUsd: 29, freeSandboxDailyQuota: 2, quotaScope: "hosted live domain audits per IP per day", marketplaceRatesAreExamples: true, plansUrl: "https://pricing-api.tryouraitools.com/docs" },
+         upstreamGateway: 'https://pricing-api.tryouraitools.com',
+         tools: MCP_TOOLS.map((t) => t.name),
+       });
+diff --git a/src/pricingMonitorEngine.mjs b/src/pricingMonitorEngine.mjs
+index a268822..004b59c 100644
+--- a/src/pricingMonitorEngine.mjs
++++ b/src/pricingMonitorEngine.mjs
+@@ -274,18 +274,23 @@ export function analyzePricingAndCreditTraps(html = '') {
+     .replace(/\s+/g, ' ');
+ 
+   const priceMatches = [];
+-  const priceRx = /(?:\$|USD\s*|EUR\s*|€)\s*(\d{1,5}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:\/\s*(?:mo|month|yr|year|user|seat)|per\s+(?:month|year|user|seat))/gi;
++  const priceRx = /(\$|USD\s*|EUR\s*|€)\s*(\d{1,5}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:\/\s*|per\s+)(month|mo|year|yr|user|seat)\b(?:\s*(?:\/\s*|per\s+)(month|mo|year|yr|user|seat)\b)?(?:\s*[,(-]?\s*(?:billed|paid|charged)\s+(annually|yearly|monthly)\b)?/gi;
+   const loosePriceRx = /\$\s*[0-9]{1,4}(?:\.[0-9]{2})?|\€\s*[0-9]{1,4}/;
+   let m;
+   const seen = new Set();
+   while ((m = priceRx.exec(plain)) !== null && priceMatches.length < 12) {
+     const raw = m[0].trim();
+-    const amount = Number(m[1].replace(/,/g, ''));
+-    const period = /yr|year/i.test(raw) ? 'annual' : 'monthly';
+-    const key = `${amount}:${period}`;
++    const amount = Number(m[2].replace(/,/g, ''));
++    const units = [m[3], m[4]].filter(Boolean).map(x => x.toLowerCase());
++    const period = units.some(x => /^(year|yr)$/.test(x)) ? 'annual'
++      : units.some(x => /^(month|mo)$/.test(x)) ? 'monthly' : 'unknown';
++    const unit = units.find(x => x === 'user' || x === 'seat') || 'plan';
++    const currency = /EUR|€/i.test(m[1]) ? 'EUR' : m[1] === '$' ? '$' : 'USD';
++    const billing = !m[5] ? 'unspecified' : /^monthly$/i.test(m[5]) ? 'monthly' : 'annual';
++    const key = JSON.stringify([amount, period, unit, currency, billing]);
+     if (!seen.has(key) && Number.isFinite(amount)) {
+       seen.add(key);
+-      priceMatches.push({ raw, amount, period });
++      priceMatches.push({ raw, amount, period, unit, currency, billing });
+     }
+   }
+ 
+@@ -411,6 +416,21 @@ export function extractAutoRenewalSignals(termsHtml = '') {
+   };
+ }
+ 
++// Never turn a display-unit change into a percentage increase.
++function entryBasis(snapshot, low) {
++  const rows = snapshot.extractedPrices || snapshot.pricingSummary?.extractedPrices || [];
++  const keys = new Set();
++  for (const row of rows) {
++    if (row.amount !== low) continue;
++    const raw = String(row.raw || '');
++    const currency = row.currency ?? (/^(EUR|€)/i.test(raw) ? 'EUR' : /^USD/i.test(raw) ? 'USD' : raw.startsWith('$') ? '$' : '');
++    if (!currency || !['monthly', 'annual'].includes(row.period)) return null;
++    if (!row.unit && /\b(?:user|seat)\b/i.test(raw)) return null;
++    keys.add(JSON.stringify([currency, row.period, row.unit || 'plan', row.billing || 'unspecified']));
++  }
++  return keys.size === 1 ? [...keys][0] : null;
++}
++
+ export function diffPricingSnapshots(prev, curr) {
+   if (!prev || !curr) {
+     return {
+@@ -418,6 +438,7 @@ export function diffPricingSnapshots(prev, curr) {
+       hasChanges: false,
+       changeCount: 0,
+       price_delta_pct: 0,
++      price_delta_comparable: false,
+       added_tiers: [],
+       removed_tiers: [],
+       new_ai_credit_caps: false,
+@@ -430,11 +451,18 @@ export function diffPricingSnapshots(prev, curr) {
+ 
+   const prevLow = prev.lowestPublicPrice ?? prev.pricingSummary?.lowestPublicPrice ?? null;
+   const currLow = curr.lowestPublicPrice ?? curr.pricingSummary?.lowestPublicPrice ?? null;
++  const beforeBasis = entryBasis(prev, prevLow);
++  const afterBasis = entryBasis(curr, currLow);
++  const comparable = beforeBasis !== null && beforeBasis === afterBasis;
+   let priceDeltaPct = 0;
+-  if (typeof prevLow === 'number' && typeof currLow === 'number' && prevLow > 0 && prevLow !== currLow) {
++  if (comparable && typeof prevLow === 'number' && typeof currLow === 'number' && prevLow > 0 && prevLow !== currLow) {
+     priceDeltaPct = Number((((currLow - prevLow) / prevLow) * 100).toFixed(1));
+   }
+-  if (prevLow !== currLow) {
++  if (!comparable && typeof prevLow === 'number' && typeof currLow === 'number'
++      && (prevLow !== currLow || beforeBasis !== afterBasis)) {
++    changes.push({ field: 'priceBasis', severity: 'INFO', eventType: 'PRICE_BASIS_REVIEW',
++      before: prevLow, after: currLow });
++  } else if (prevLow !== currLow) {
+     const isHike = typeof prevLow === 'number' && typeof currLow === 'number' && currLow > prevLow;
+     changes.push({
+       field: 'lowestPublicPrice',
+@@ -548,6 +576,7 @@ export function diffPricingSnapshots(prev, curr) {
+     hasChanges: changes.length > 0,
+     changeCount: changes.length,
+     price_delta_pct: priceDeltaPct,
++    price_delta_comparable: comparable && prevLow > 0,
+     added_tiers: addedTiers,
+     removed_tiers: removedTiers,
+     new_ai_credit_caps: newAiCreditCaps,
+@@ -639,6 +668,7 @@ export async function auditSaasPricingPage(
+   const pricingFingerprint = await sha256Short(
+     JSON.stringify({
+       lowest: pricingAnalysis.lowestPublicPrice,
++      entryBasis: entryBasis(pricingAnalysis, pricingAnalysis.lowestPublicPrice),
+       highest: pricingAnalysis.highestPublicPrice,
+       credits: pricingAnalysis.usesAiCreditsOrTokens,
+       flags: pricingAnalysis.trapFlags,
+@@ -706,5 +736,18 @@ export async function fetchCuratedPricingSample({
+     return { ok: false, status: r.status, error: 'Upstream pricing sample feed unavailable' };
+   }
+   const data = await r.json();
+-  return { ok: true, upstream: upstreamBaseUrl, ...data };
++  if (data?.ok === false || !Array.isArray(data?.domains)) {
++    return { ok: false, error: 'Pricing sample has no usable directory' };
++  }
++  return {
++    ...data,
++    ok: true,
++    upstream: upstreamBaseUrl,
++    sampleKind: 'directory',
++    containsLiveQuotes: false,
++    ...(upstreamBaseUrl === DEFAULT_UPSTREAM_GATEWAY ? {
++      plansUrl: DEFAULT_UPSTREAM_GATEWAY + '/docs',
++      purchaseNote: 'The upgrade link may open a subscription checkout. Compare one-time passes and recurring plans first.',
++    } : {}),
++  };
+ }
+diff --git a/tests/monitor.test.js b/tests/monitor.test.js
+index ea7173e..8e57cd2 100644
+--- a/tests/monitor.test.js
++++ b/tests/monitor.test.js
+@@ -228,6 +228,9 @@ test('MCP JSON-RPC 2.0 and HTTP Standby server enforce RapidAPI secret, tool ann
+   try {
+     const health = await (await fetch(`${baseUrl}/health`)).json();
+     assert.equal(health.ok, true);
++    assert.equal(health.pricing.freeSandboxDailyQuota, 2);
++    assert.equal(health.pricing.marketplaceRatesAreExamples, true);
++    assert.match(health.pricing.quotaScope, /per IP per day/);
+     assert.equal(health.pricing.apifyPpePerPageUsd, 0.005);
+     assert.equal(health.pricing.rapidApiProMonthlyUsd, 29);
+ 
+@@ -306,3 +309,50 @@ test('Hygiene guard: zero Track A leaks, zero em-dashes, zero banned words, zero
+     assert.equal(/(creem_live_|creem_test_|sk_live_|apify_api_|ghp_[A-Za-z0-9]{10}|AIza[0-9A-Za-z_-]{10})/i.test(content), false, `Hardcoded secret pattern in ${rel}`);
+   }
+ });
++
++test('entry quote separates billing, display period, seat and currency', () => {
++  const a = analyzePricingAndCreditTraps;
++  const quotes = a('USD 10/month billed annually | EUR 10/month | USD 10/month | $10/user/year | $10/seat').extractedPrices;
++  assert.equal(quotes.length, 5);
++  assert.equal(quotes[0].billing, 'annual');
++  assert.equal(quotes[3].period, 'annual');
++  assert.equal(quotes[4].period, 'unknown');
++  assert.equal(a('$10/model').extractedPrices.length, 0);
++});
++test('review incompatible quotes without false critical price alerts', () => {
++  const a = analyzePricingAndCreditTraps;
++  for (const [left, right] of [
++    ['USD 10/month billed annually','USD 120/year'],
++    ['$10/mo','$11/month paid annually'], ['$10 per user per month','$11/month'],
++    ['$10/mo','€10/mo'], ['$10/seat','$20/seat'], ['EUR 10/mo USD 10/mo','EUR 11/mo'],
++  ]) {
++    const d = diffPricingSnapshots(a(left), a(right));
++    assert.equal(d.price_delta_comparable, false);
++    assert.equal(d.price_delta_pct, 0);
++    assert(d.changes.some(c => c.eventType === 'PRICE_BASIS_REVIEW'));
++    assert(!d.changes.some(c => c.eventType === 'PRICE_HIKE_DETECTED'));
++  }
++  const real=diffPricingSnapshots(a('USD 10 per seat per month'),a('USD 12/seat/mo'));
++  assert.equal(real.price_delta_comparable, true);
++  assert.equal(real.price_delta_pct, 20);
++  assert(real.changes.some(c => c.eventType === 'PRICE_HIKE_DETECTED'));
++});
++
++test('free sample shows plan choices and preserves the original destination', async () => {
++  const request = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'get_saas_pricing_sample_feed', arguments: {}} };
++  const sample = {ok: true, domains: [{domain:'demo.example',pricingModel:'Metered',llmsTxtExpected:true}],upgradeUrl:'https://example.org/plan'};
++  const run = body => handleMcpJsonRpc(request,{fetchImpl:async(url,opt)=>{
++    assert(url.endsWith('/v1/feed/sample'));
++    assert.equal(opt.method,'GET');
++    return Response.json(body);
++  }});
++  const result = await run(sample);
++  assert.equal(result.result.isError,false);
++  const x = JSON.parse(result.result.content[0].text);
++  assert.deepEqual(x.domains,sample.domains);
++  assert.equal(x.containsLiveQuotes,false);
++  assert.equal(x.upgradeUrl,sample.upgradeUrl);
++  assert.equal(x.plansUrl,'https://pricing-api.tryouraitools.com/docs');
++  assert.match(x.purchaseNote,/subscription/);
++  for (const bad of [{ok:true},{ok:false,domains:[]},null]) assert.equal((await run(bad)).result.isError,true);
++});
