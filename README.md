@@ -50,3 +50,4 @@ PORT=8080 node src/main.mjs --http
 ```
 
 - **2027 CA AB 2863 Auto-Renewal Consent & Click-to-Cancel Free Checklist (DP-38)**: [View Checklist Gist](https://gist.github.com/xiaomo945/ae02669e5e12058ead492bb5459dfca6) · [Download Top 26 Free PDF Bundle ZIP (52 Files)](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top26-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 37 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+- **Production n8n Compliance & SaaS Pricing Blueprints (EXP-001)**: [Download n8n Blueprint Vault ($19/$49/$129)](https://9062378722276.gumroad.com/l/2027-production-n8n-compliance-saas-pricing-blueprints?utm_source=github_readme) · [34 Free 2027 PDF Cheat Sheets ($0+ PWYW)](https://9062378722276.gumroad.com/l/34-free-2027-compliance-cheat-sheets-pdf-bundle?utm_source=github_readme)
